@@ -1,4 +1,4 @@
-// Links to the SecretWish apps. Override per environment with NEXT_PUBLIC_* variables.
+// Links to the VeilWish apps. Override per environment with NEXT_PUBLIC_* variables.
 export const links = {
   sender: process.env.NEXT_PUBLIC_SENDER_URL ?? "http://localhost:3002",
   recipient: process.env.NEXT_PUBLIC_RECIPIENT_URL ?? "http://localhost:3003",

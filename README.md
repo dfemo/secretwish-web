@@ -1,6 +1,6 @@
-# SecretWish — Public website
+# VeilWish — Public website
 
-The marketing site anyone can visit: what SecretWish is, how it works for senders, recipients and vendors, services, pricing, privacy and a contact form. The look and feel follow a clean voucher-marketplace style: a floating pill navigation, bold centred headlines with accent words, and fanned gift cards. It uses SecretWish's plum and gold palette.
+The marketing site anyone can visit: what VeilWish is, how it works for senders, recipients and vendors, services, pricing, privacy and a contact form. The look and feel follow a clean voucher-marketplace style: a floating pill navigation, bold centred headlines with accent words, and fanned gift cards. It uses VeilWish's plum and gold palette.
 
 Next.js 16 (App Router, statically rendered pages for SEO) · React 19 · TypeScript (strict) · Tailwind CSS 4.
 
@@ -24,4 +24,4 @@ npm run dev                  # http://localhost:3000
 
 The *Log in / Sign up* menu and *Marketplace* button link to the Sender, Recipient and Vendor apps (`NEXT_PUBLIC_*_URL`). The featured gifts and stats come from `GET /api/public/showcase`. If the API is unavailable, the site still renders and shows a fallback instead.
 
-`src/shared` is the SecretWish design system, synced from Admin with `sync-shared.ps1`.
+`src/shared` is the VeilWish design system, synced from Admin with `sync-shared.ps1`.

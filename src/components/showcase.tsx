@@ -51,11 +51,12 @@ export function FeaturedGifts() {
 
 export function LiveStats() {
   const { data } = useApi<Showcase>("/public/showcase");
+  const { data: meta } = useApi<{ demoEnabled?: boolean }>("/meta");
   const stats = [
     { value: data ? `${data.stats.vendors}` : "—", label: "Approved vendors" },
     { value: data ? `${data.stats.gifts}` : "—", label: "Gifts to choose from" },
     { value: data ? `${data.stats.cities}` : "—", label: "Cities served" },
-    { value: "$100", label: "First gift, no VeilWish (SecretWish) fee" },
+    { value: "$100", label: "First gift, no VeilWish fee" },
   ];
   return (
     <div className="mx-auto max-w-5xl px-4">
@@ -67,7 +68,7 @@ export function LiveStats() {
           </div>
         ))}
       </dl>
-      <p className="mt-2 text-center text-[11px] text-ink-400">Prototype · counts come from sample data</p>
+      {meta?.demoEnabled && <p className="mt-2 text-center text-[11px] text-ink-400">Demo · counts come from sample data</p>}
     </div>
   );
 }

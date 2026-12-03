@@ -17,7 +17,7 @@ type Card = {
   closure: Closure | null;
 };
 
-/** How a list closed: by its owner (Thanks / NoLongerNeeded, with their message if they shared it) or by SecretWish (Staff). */
+/** How a list closed: by its owner (Thanks / NoLongerNeeded, with their message if they shared it) or by VeilWish (Staff). */
 export type Closure = { at: string; kind: "Thanks" | "NoLongerNeeded" | "Staff"; note: string | null };
 
 export function closureTitle(c: Closure, firstName: string) {

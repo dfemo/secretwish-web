@@ -7,7 +7,7 @@ type Contact = { email?: string | null; deliveryAreas?: string | null; supportHo
 
 /** Shown until the API answers, and wherever an admin hasn't set a value (Admin → Settings → Contact details). */
 const fallback = {
-  email: "hello@secretwish.example",
+  email: "hello@veilwish.example",
   deliveryAreas: "Lagos, Abuja, Port Harcourt, Ibadan, Enugu and Kano — more cities soon.",
   supportHours: "Monday to Saturday, 8am – 8pm WAT. Urgent delivery issues are prioritised.",
 };
