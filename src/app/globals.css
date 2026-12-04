@@ -2,7 +2,7 @@
 
 /* VeilWish design tokens — shared across Admin, Sender, Recipient and Vendor (src/shared is synced). */
 @theme {
-  /* The website uses Mona Sans throughout; the apps keep Plus Jakarta Sans and Fraunces. */
+  /* Mona Sans throughout, on the website and in every app. */
   --font-sans: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
 
