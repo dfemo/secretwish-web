@@ -58,10 +58,14 @@ export default function PublicWishlistPage() {
                   {data.closure && `Closed ${date(data.closure.at)}. `}It can&apos;t receive more gifts.
                 </p>
               </div>
+            ) : data.items.length > 0 && done === data.items.length ? (
+              <p className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white/10 px-5 py-3 text-sm font-semibold text-gold-300">
+                <Heart className="size-4" aria-hidden /> Every wish on this list has been gifted
+              </p>
             ) : (
               <>
                 <a href={giftLink(data.token)} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gold-400 px-5 py-3 text-sm font-semibold text-plum-950 hover:bg-gold-500">
-                  <LogIn className="size-4" aria-hidden /> {data.items.length > 0 && done === data.items.length ? "Every wish is gifted. Sign in to send cash" : "Sign in to gift from this list"}
+                  <LogIn className="size-4" aria-hidden /> Sign in to gift from this list
                 </a>
                 <p className="mt-2 text-xs text-plum-300">Gifts are delivered privately. {data.owner.firstName} never sees your details unless you choose to reveal them.</p>
               </>
