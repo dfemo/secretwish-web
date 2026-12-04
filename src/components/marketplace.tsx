@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CalendarDays, CheckCircle2, Gift, Heart, Lock, MapPin } from "lucide-react";
 import { usePagedApi, useApi } from "@/shared/lib/api";
-import { date, money } from "@/shared/lib/format";
+import { date, moneyIn, wishAmount, type TypedAmount } from "@/shared/lib/format";
 import { EmptyState, ErrorState, Select, SearchInput, Skeleton, Tabs } from "@/shared/ui/primitives";
 import { PagedFooter } from "@/shared/ui/data";
 import { links } from "@/lib/site";
@@ -26,7 +26,7 @@ export function closureTitle(c: Closure, firstName: string) {
 
 export type Wish = {
   id: string; kind: "Catalog" | "Custom" | "Cash"; name: string; notes: string; quantity: number; fulfilled: boolean; category: string;
-  url: string | null; imageUrl: string | null; estimatedPriceUsd: number | null; cashAmountUsd: number | null;
+  url: string | null; imageUrl: string | null; estimatedPriceUsd: number | null; cashAmountUsd: number | null; typed?: TypedAmount;
   product: { id: string; name: string; priceUsd: number; emoji: string; tint: string; image?: string | null; available: boolean; vendor: string } | null;
 };
 export type PublicWishlist = {
@@ -127,10 +127,10 @@ export function FulfilledBar({ done, total, dark }: { done: number; total: numbe
   );
 }
 
-/** Price shown for a wish, in the list's own currency. */
+/** Price shown for a wish, in the list's own currency and as its owner typed it. */
 export function wishPrice(w: Wish, currency: string, rate: (c: string) => number) {
   const usd = w.product?.priceUsd ?? w.cashAmountUsd ?? w.estimatedPriceUsd;
-  return usd == null ? null : `${w.kind === "Custom" ? "~" : ""}${money(usd, currency, rate(currency))}`;
+  return usd == null ? null : `${w.kind === "Custom" ? "~" : ""}${moneyIn(wishAmount(usd, w.typed, currency, rate(currency)), currency)}`;
 }
 
 /** Where a visitor goes to gift: the sender app's view of this list, which asks them to sign in first. */
