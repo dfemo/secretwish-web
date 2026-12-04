@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CalendarDays, Gift, Heart, Lock, MapPin } from "lucide-react";
+import { CalendarDays, CheckCircle2, Gift, Heart, Lock, MapPin } from "lucide-react";
 import { usePagedApi, useApi } from "@/shared/lib/api";
 import { date, money } from "@/shared/lib/format";
 import { EmptyState, ErrorState, Select, SearchInput, Skeleton, Tabs } from "@/shared/ui/primitives";
@@ -33,8 +33,15 @@ export type PublicWishlist = {
   title: string; description: string; occasion: string | null; eventDate: string | null; visibility: string; currency: string; token: string;
   owner: { firstName: string; city: string }; items: Wish[];
   /** Gifts received, and how many were cash. Counts only: amounts and gifters stay private. */
-  gifts: number; cashGifts: number; closed: boolean; closure: Closure | null;
+  gifts: number; cashGifts: number; closed: boolean; closure: Closure | null; blacklisted?: boolean;
+  /** How far each wish has got and how often it's been gifted, by wish id. */
+  progress?: Record<string, Progress>; giftCounts?: Record<string, number>;
 };
+
+/** Gifted: the gift is complete. Received: the list's owner confirmed it. Fulfilled: VeilWish confirmed it too. */
+export type Progress = { stage: "Open" | "Partly" | "Taken" | "Gifted" | "Received" | "Fulfilled"; at: string | null };
+export const progressOf = (list: PublicWishlist, w: Wish): Progress => list.progress?.[w.id] ?? { stage: w.fulfilled ? "Fulfilled" : "Open", at: null };
+export const isDone = (p: Progress) => p.stage === "Gifted" || p.stage === "Received" || p.stage === "Fulfilled";
 
 /** "Gifted once" / "Gifted 3 times". */
 export const giftedTimes = (n: number) => (n === 1 ? "Gifted once" : `Gifted ${n} times`);
@@ -91,8 +98,9 @@ export function Marketplace() {
                   <li key={i} className="max-w-full truncate rounded-full bg-plum-50 px-2.5 py-1 text-xs font-medium text-plum-800"><span aria-hidden>{p.emoji}</span> {p.name}</li>
                 ))}
               </ul>
-              <p className="mt-auto pt-5 text-xs font-semibold text-ink-700">
-                {w.closure ? `Closed ${date(w.closure.at)}` : w.wishes === 0 ? "Open to cash gifts" : `${w.open} of ${w.wishes} wish${w.wishes === 1 ? "" : "es"} still open`}
+              <div className="mt-auto pt-5">{w.wishes > w.open && <FulfilledBar done={w.wishes - w.open} total={w.wishes} />}</div>
+              <p className="pt-2 text-xs font-semibold text-ink-700">
+                {w.closure ? `Closed ${date(w.closure.at)}` : w.wishes === 0 ? "Open to cash gifts" : w.open === 0 ? "Every wish gifted" : `${w.open} of ${w.wishes} wish${w.wishes === 1 ? "" : "es"} still open`}
                 {w.gifts > 0 && ` · ${giftedTimes(w.gifts)}`} · <span className="text-plum-600">View list →</span>
               </p>
             </Link>
@@ -104,6 +112,18 @@ export function Marketplace() {
         <Lock className="size-3.5" aria-hidden /> Private and link-only wishlists never appear here. Their owners share them directly.
       </p>
     </>
+  );
+}
+
+/** "3 of 5 wishes gifted" with a bar. */
+export function FulfilledBar({ done, total, dark }: { done: number; total: number; dark?: boolean }) {
+  return (
+    <div>
+      <p className={`flex items-center gap-1.5 text-xs font-semibold ${dark ? "text-gold-300" : "text-success-700"}`}><CheckCircle2 className="size-3.5" aria-hidden /> {done} of {total} wish{total === 1 ? "" : "es"} gifted</p>
+      <div className={`mt-1.5 h-1.5 overflow-hidden rounded-full ${dark ? "bg-white/15" : "bg-ink-100"}`} aria-hidden>
+        <div className={`h-full rounded-full ${dark ? "bg-gold-400" : "bg-success-600"}`} style={{ width: `${(done / total) * 100}%` }} />
+      </div>
+    </div>
   );
 }
 

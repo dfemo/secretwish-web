@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Briefcase, Gift, KeyRound, ListChecks, PackageCheck, Sparkles, Store } from "lucide-react";
-import { Accent, CtaBand, PageHero, PrimaryLink, SecondaryLink, Section } from "@/components/blocks";
-import { links } from "@/lib/site";
+import { Briefcase, ChevronRight, Gift, KeyRound, ListChecks, PackageCheck, Sparkles, Store } from "lucide-react";
+import { Accent, CtaBand, SecondaryLink, Section } from "@/components/blocks";
 
 export const metadata: Metadata = { title: "Services", description: "Wishlists, secret surprise packages, surprise requests, corporate gifting and discreet delivery." };
 
@@ -14,29 +13,66 @@ const services = [
   { icon: KeyRound, title: "Secret-code verification", body: "Each gift carries a single-use code. When the recipient enters it, delivery is confirmed — protecting senders and making sure vendors are paid for real deliveries.", points: ["Single-use and time-limited", "Locks after repeated wrong attempts", "Support on hand if a code is lost"] },
 ];
 
+const dash = "border-dashed border-[#cfcbe0]";
+
+/** One service on the timeline. On wide screens the circle and the words swap sides each time; on phones the circles line up on the left. */
+function Service({ s, index }: { s: (typeof services)[number]; index: number }) {
+  const right = index % 2 === 1;
+  const first = index === 0, last = index === services.length - 1;
+  return (
+    <li className="relative grid grid-cols-[72px_1fr] items-center gap-x-5 py-5 md:grid-cols-2 md:gap-x-0 md:py-3">
+      {/* The dashed line down the page, from the first dot to the last */}
+      <span aria-hidden className={`absolute left-9 -translate-x-1/2 border-l-2 md:left-1/2 ${dash} ${first ? "top-1/2" : "top-0"} ${last ? "bottom-1/2" : "bottom-0"}`} />
+      <span aria-hidden className="absolute top-1/2 left-1/2 z-10 hidden size-4 -translate-1/2 rounded-full bg-[#dcd8e9] md:block" />
+
+      <div aria-hidden className={`relative flex items-center md:h-[184px] ${right ? "md:order-2 md:flex-row-reverse md:justify-end" : "md:justify-end"}`}>
+        <span className="hidden px-4 text-[104px] leading-none font-bold text-[#efeef4] select-none lg:block">{String(index + 1).padStart(2, "0")}</span>
+        <span className="grid size-[72px] shrink-0 place-items-center rounded-full border border-[#e9e7f1] bg-[#fbfafc] md:size-[172px]">
+          <span className="grid size-[64px] place-items-center rounded-full border border-[#d5cdf3] md:size-[146px]">
+            <span className="grid size-[56px] place-items-center rounded-full border-[3px] border-[#7f5ce0] bg-[#4e3d7a] text-white shadow-[inset_0_0_10px_rgb(0_0_0/0.25)] md:size-[128px] md:border-[6px]">
+              <s.icon className="size-6 md:size-14" strokeWidth={1.5} />
+            </span>
+          </span>
+        </span>
+        <span className={`hidden w-12 border-t-2 md:block lg:w-28 ${dash}`} />
+      </div>
+
+      <div className={right ? "md:order-1 md:pr-14" : "md:pl-14"}>
+        <h2 className="text-[16px] leading-snug font-bold text-[#4e3289] uppercase">{s.title}</h2>
+        <p className="mt-2 max-w-sm text-[12px] leading-[1.6] font-semibold text-ink-500">{s.body}</p>
+        <details className="group mt-3">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-0.5 text-[11px] font-bold tracking-[0.16em] text-[#4e3289] uppercase hover:text-[#7f5ce0] [&::-webkit-details-marker]:hidden">
+            Learn more<span className="sr-only"> about {s.title}</span> <ChevronRight className="size-3 transition-transform group-open:rotate-90" aria-hidden />
+          </summary>
+          <ul className="mt-2 space-y-1 text-[12px] font-semibold text-ink-700">
+            {s.points.map((p) => (
+              <li key={p} className="flex gap-2"><span className="text-[#7f5ce0]" aria-hidden>✓</span>{p}</li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </li>
+  );
+}
+
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Services" title={<>Everything you need to <Accent>gift well</Accent></>} intro="From a carefully curated wishlist to a fully secret surprise, VeilWish handles the details — discovery, payment, discreet delivery, verification and support.">
-        <PrimaryLink href={links.sender} external>Start gifting</PrimaryLink>
-        <SecondaryLink href="/contact">Talk to us</SecondaryLink>
-      </PageHero>
-      <Section title={<>Our <Accent>services</Accent></>} className="!pt-8">
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <li key={s.title} className="flex flex-col rounded-[28px] border border-ink-200 bg-white p-7">
-              <span className="grid size-12 place-items-center rounded-2xl bg-plum-50 text-plum-600"><s.icon className="size-6" aria-hidden /></span>
-              <h3 className="mt-5 text-lg font-bold text-ink-900">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-500">{s.body}</p>
-              <ul className="mt-4 space-y-1.5 text-sm text-ink-700">
-                {s.points.map((p) => (
-                  <li key={p} className="flex gap-2"><span className="text-plum-500" aria-hidden>✓</span>{p}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <section className="mx-auto max-w-5xl overflow-hidden px-4 pt-28 pb-16 md:pt-32">
+        <div className="relative text-center">
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 -top-8 text-[52px] leading-none font-bold tracking-wide text-[#f0eff5] uppercase select-none md:-top-11 md:text-[76px]">Services</span>
+          <h1 className="relative inline-block pb-3 text-[28px] leading-none text-ink-700 uppercase md:text-[32px]">
+            <span className="font-light">Our</span> <b className="font-bold text-[#4e3289]">Services</b>
+            <span aria-hidden className="absolute bottom-0 left-1/2 h-0.5 w-20 -translate-x-1/2 bg-[#7f5ce0]" />
+          </h1>
+          <p className="mx-auto mt-5 max-w-md text-[12px] leading-[1.6] font-semibold text-ink-500">
+            From a carefully curated wishlist to a fully secret surprise, VeilWish handles the details: discovery, payment, discreet delivery, verification and support.
+          </p>
+        </div>
+        <ol className="mt-10 md:mt-12">
+          {services.map((s, i) => <Service key={s.title} s={s} index={i} />)}
+        </ol>
+      </section>
       <Section eyebrow="Categories" title={<>Gifts for <Accent>every moment</Accent></>} className="!pt-0">
         <ul className="flex flex-wrap justify-center gap-3">
           {[["💐", "Flowers & bouquets"], ["🎂", "Cakes & treats"], ["🧺", "Hampers"], ["👗", "Fashion"], ["🌸", "Beauty & fragrance"], ["🎧", "Tech & gadgets"], ["💍", "Jewellery"], ["🕯️", "Home & living"], ["📚", "Books & stationery"], ["🎟️", "Experiences"]].map(([e, n]) => (

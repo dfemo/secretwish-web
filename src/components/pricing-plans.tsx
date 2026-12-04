@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { useApi } from "@/shared/lib/api";
+import { money } from "@/shared/lib/format";
 import { BillingToggle, PricingCards, type Billing, type PlanCatalog } from "@/shared/ui/pricing";
 import { Skeleton } from "@/shared/ui/primitives";
 
-/** Whole dollars without decimals ($17), otherwise cents ($9.58): the website shows plan prices in USD. */
-const usd = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+/** The website shows plan prices in USD ($17.00). */
+const usd = (n: number) => money(n);
 
 /** The plans admins have set for customers or vendors, with the Annual / Monthly switch. Each card links to the app to sign up. */
 export function PricingPlans({ audience, href }: { audience: "customer" | "vendor"; href: string }) {
